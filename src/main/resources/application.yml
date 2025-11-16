@@ -1,0 +1,75 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/filemanager
+    username: root
+    password: yiLee839195!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-request-size: 10GB
+      max-file-size: 3GB
+
+  messages:
+    basename: messages,errors
+
+file:
+  store:
+    root: "C:/file-manager"
+  script:
+    base-url: "http://localhost:8080/api/v1"
+
+jwt:
+  issuer: "filemanager-local"
+  access-token:
+    expiry-minutes: 30
+  refresh-token:
+    expiry-minutes: 43200
+  public-key-pem: |
+    -----BEGIN PUBLIC KEY-----
+    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxuCYJCAEmbwKhUL63IRx
+    5uBmBUPIuwWnOxUkpTyoyJWS8Tk4u8iozVY8eJ7SeJ7T7E1PZGoS9I0bBVHy1aJF
+    eEUfJFNdkFe9AY2/NaNw/FyodE/tw6AS1fzjPauQ/ZLbYUsBbRCNQBPF448/Nh5e
+    r85NFAZGvg73EESv4KchJE3ddt2pg1Wjki/i/k8ttFaa8IemtpVbm7J+JX859KsP
+    3geASuWZWgHJdMpc655UbM/+QJivyFQPO3PSp76wq5J1DE2KAD1sptH6oBVodLCp
+    jbVgwLKZHtzYFFkSdrDuEvStaVq7U6joQSE/LDYHNxokWdzEFbKwollU+N8TBQQw
+    uwIDAQAB
+    -----END PUBLIC KEY-----
+  private-key-pem: |
+   -----BEGIN PRIVATE KEY-----
+   MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDG4JgkIASZvAqF
+   QvrchHHm4GYFQ8i7Bac7FSSlPKjIlZLxOTi7yKjNVjx4ntJ4ntPsTU9kahL0jRsF
+   UfLVokV4RR8kU12QV70Bjb81o3D8XKh0T+3DoBLV/OM9q5D9ktthSwFtEI1AE8Xj
+   jz82Hl6vzk0UBka+DvcQRK/gpyEkTd123amDVaOSL+L+Ty20Vprwh6a2lVubsn4l
+   fzn0qw/eB4BK5ZlaAcl0ylzrnlRsz/5AmK/IVA87c9KnvrCrknUMTYoAPWym0fqg
+   FWh0sKmNtWDAspke3NgUWRJ2sO4S9K1pWrtTqOhBIT8sNgc3GiRZ3MQVsrCiWVT4
+   3xMFBDC7AgMBAAECggEBAIfuVs7KO5rAVgiDoWc794Ywdkq+6+I4mPbfGq796PdA
+   lLDfxZFEM2w1txtSotTi6kKnDM67Wb1g/MkEHBA823K6+/AeMuNHtN3s/nYxAjbb
+   NiBZyU9eh8FPGhq6u102FVBIre7X01OqsCU7cZ8R3vIW9cPsDko1fFTYPcY1NYfT
+   pAymHhvV6Wfy3Sg5zxsPObQdRvspOHTEohPXqJtwN+3EelrgRmW8z2ku9ed3QDBj
+   rbB2i4Jbk81ljr/utJ9ocItQ5f+7nn5qiCaTXTCi8oTBlmIgsz7HqL38yiZh7d0s
+   Vmc39e3pbpxNA5uKH/99z820eYeFx7zurZ+EbsG+iWECgYEA6sHsT0Ndu2dy/iCX
+   PQY7gsFxUIvF5qqW6Aa250xuPXf6ZZCO+dibC0+UnkTYQNNeqGu6AschlbXqlpSC
+   Noyuxo7DaAYnkXH3rf0eLIPy8pGpbZz1PDiH75z3EZ9sJOkzfU55WWKURrcGwOTi
+   jhK9XjAObyQ3IX8viSKyRZ3gQ9MCgYEA2N+E2oqnDgBaf1OF5ypQmxi/SkQXtWtK
+   EVtdElhb++PWTsuydOfJCPpvtkVQZ9dfLCI6ODrGm5+cnol1/XmJE1EUZSjQVkwJ
+   3kLdPlFe0MLZjzJItfo83KNhRV58gZHwWda+VNIY5DZ4uTtfKEyTGA0jQBsx7j5A
+   DxQr67EQFnkCgYEAyl5XRlDNSVK5N0aC+VEZFfOJqiSDef/OTMAVBbjGQ2jcypbe
+   GZTWut5kQDcasG9FZyxOUjy0v+jtC9eDlGCb/YBuBIthqqizGSJc04T/domIo3wt
+   jzcwP6dw+JkUUZFSGJAAXcR0C62VPc1RW6Xd5obIupheihqosK/fO9IH1I8CgYBD
+   mzpBHmQBW17avmDJtUk3cDmBn0R8y5tlWcPjyiOynE3cdmeFRhRHdjqI6YatOFh0
+   256mlLwBG3qpeVSM1exDV00yU8zOehnBbbqmiJs0HOnRV+2OvRln9o6GH3RUt/fj
+   KaxfqLcVvV1Y8Qcy+twH7WCFxXSFPmadzL38VVAckQKBgFaTuZOUg1K1OrIMlb+/
+   bLwW83DANLcnR4HMnJlRf6yevSdu6HlFSI/JatD3WkmveXMEXnL1WlkqZsJG/6UP
+   kX+Uf/eR8NwAkPXq2em5Kg3Ptfz/AAqD2D9GD5yroQStNkr2GZOlu8fHBLWDduSv
+   RPWDsp6yuNIZSucS9Vbcwp6N
+   -----END PRIVATE KEY-----
+
